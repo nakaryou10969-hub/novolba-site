@@ -17,6 +17,8 @@ type Props = {
 
 export default function WithArticleView({ article, latestArticles = [], view = "with", contentHtml, preview = false }: Props) {
   const thumb = article.eyecatch?.url ?? extractFirstImage(article.content) ?? null;
+  // セレクトフィールドは未選択だと空の配列 [] で届く。そのまま使うと文字の無いバッジが /category// に向けて出る
+  const category = article.category && article.category.length > 0 ? article.category : null;
   const LatestArticleLink = view === "media" ? "a" : Link;
   return (
     <main className="bg-white">
@@ -27,13 +29,13 @@ export default function WithArticleView({ article, latestArticles = [], view = "
         style={{ background: "linear-gradient(135deg, #f0fdfb 0%, #e6f7f5 50%, #f8fafc 100%)" }}
       >
         <div className="absolute top-0 left-0 right-0 h-1" style={{ backgroundColor: "#3dbdac" }} />
-        {article.category && (
+        {category && (
           <Link
-            href={`/${view}/category/${CATEGORY_SLUG_MAP[article.category] ?? encodeURIComponent(article.category)}/`}
+            href={`/${view}/category/${CATEGORY_SLUG_MAP[category] ?? encodeURIComponent(category)}/`}
             className="inline-block text-xs px-3 py-1 rounded-full mb-4 hover:opacity-80 transition-opacity"
             style={{ backgroundColor: "#e6f7f5", color: "#3dbdac" }}
           >
-            {article.category}
+            {category}
           </Link>
         )}
         <h1 className="text-2xl sm:text-3xl font-bold text-gray-800 leading-tight mb-4 max-w-3xl">
